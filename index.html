@@ -797,6 +797,10 @@ const loop=now=>{const t=(now-t0)/1000;sy=lenis?lenis.scroll:scrollY;const dv=sy
  if(lenis)lenis.raf(now);
  requestAnimationFrame(loop)};
 
+/* ---------- email/phone links: open the app even when the page is shown inside a frame ---------- */
+let framed=false;try{framed=window.top!==window.self}catch(e){framed=true}
+if(framed)$$('a[href^="mailto:"],a[href^="tel:"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
+
 /* ---------- loader ---------- */
 const ldn=$('#ldn'),ldb=$('#ldb');const LD=reduce?200:1500,ls=performance.now();
 const ldStep=now=>{const p=Math.min(1,(now-ls)/LD),e=1-Math.pow(1-p,3);ldn.textContent=String(Math.round(e*100)).padStart(3,'0');ldb.style.width=(e*100)+'%';
